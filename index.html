@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Entregas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📦 Gerenciador de Entregas</h1>
+            <button id="btnLogout" class="btn-logout">Sair</button>
+        </header>
+
+        <section id="formEntrega" class="formulario-entrega">
+            <h2>Adicionar Nova Entrega</h2>
+            <form id="formNovaEntrega">
+                <div class="form-group">
+                    <label for="cliente">Cliente *</label>
+                    <input 
+                        type="text" 
+                        id="cliente" 
+                        placeholder="Nome completo do cliente"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="rua">Endereço *</label>
+                    <input 
+                        type="text" 
+                        id="rua" 
+                        placeholder="Rua, número e complemento"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="valor">Valor (R$) *</label>
+                    <input 
+                        type="number" 
+                        id="valor" 
+                        placeholder="0.00"
+                        step="0.01"
+                        min="0"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="pagamento">Forma de Pagamento</label>
+                    <select id="pagamento">
+                        <option value="À vista">À vista</option>
+                        <option value="A prazo">A prazo</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-adicionar">
+                    ➕ Adicionar Entrega
+                </button>
+            </form>
+        </section>
+
+        <section class="secao-lista">
+            <h2>Lista de Entregas</h2>
+            <ul id="lista" class="lista-entregas"></ul>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

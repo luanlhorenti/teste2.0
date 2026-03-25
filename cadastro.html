@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Cadastro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>📝 Cadastro</h2>
+
+    <input type="text" id="novoUsuario" placeholder="Usuário">
+    <input type="password" id="novaSenha" placeholder="Senha">
+
+    <select id="tipo">
+        <option value="admin">Admin</option>
+        <option value="entregador">Entregador</option>
+    </select>
+
+    <button onclick="cadastrar()">Cadastrar</button>
+
+    <p style="margin-top:10px;">
+        Já tem conta? <a href="login.html">Fazer login</a>
+    </p>
+</div>
+
+<script src="cadastro.js"></script>
+</body>
+</html>

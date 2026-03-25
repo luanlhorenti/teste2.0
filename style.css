@@ -1,0 +1,408 @@
+/* ============================================ */
+/* RESET E VARIÁVEIS GLOBAIS                    */
+/* ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #667eea;
+    --primary-dark: #5a67d8;
+    --success-color: #48bb78;
+    --success-dark: #38a169;
+    --danger-color: #f56565;
+    --danger-dark: #e53e3e;
+    --gray-light: #f7fafc;
+    --gray-medium: #e2e8f0;
+    --gray-dark: #2d3748;
+    --border-radius: 8px;
+    --shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    --transition: all 0.3s ease;
+}
+
+/* ============================================ */
+/* LAYOUT GERAL                                 */
+/* ============================================ */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+    background: linear-gradient(135deg, var(--primary-color), #764ba2);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: var(--gray-dark);
+}
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 600px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================ */
+/* HEADER                                       */
+/* ============================================ */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--gray-medium);
+}
+
+.header h1 {
+    font-size: 28px;
+    color: var(--gray-dark);
+    flex: 1;
+}
+
+.btn-logout {
+    padding: 8px 16px !important;
+    width: auto !important;
+    margin: 0 !important;
+    font-size: 13px;
+    background: var(--danger-color);
+}
+
+.btn-logout:hover {
+    background: var(--danger-dark);
+}
+
+/* ============================================ */
+/* TÍTULOS                                      */
+/* ============================================ */
+h2 {
+    font-size: 18px;
+    color: var(--gray-dark);
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+/* ============================================ */
+/* SEÇÕES                                       */
+/* ============================================ */
+.formulario-entrega,
+.secao-lista {
+    margin-bottom: 30px;
+}
+
+.secao-lista {
+    margin-bottom: 0;
+}
+
+/* ============================================ */
+/* FORMULÁRIOS                                  */
+/* ============================================ */
+.form-group {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: var(--gray-dark);
+}
+
+input,
+select {
+    padding: 12px 14px;
+    border: 2px solid var(--gray-medium);
+    border-radius: var(--border-radius);
+    font-size: 14px;
+    font-family: inherit;
+    transition: var(--transition);
+    background-color: var(--gray-light);
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+input::placeholder {
+    color: #cbd5e0;
+}
+
+/* ============================================ */
+/* BOTÕES                                       */
+/* ============================================ */
+button {
+    padding: 12px 16px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.btn-adicionar {
+    width: 100%;
+    background-color: var(--primary-color);
+    color: white;
+    margin-top: 10px;
+}
+
+.btn-adicionar:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-adicionar:active {
+    transform: translateY(0);
+}
+
+/* Botões na lista */
+.acoes button {
+    padding: 8px 12px;
+    font-size: 16px;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--gray-light);
+    border: 2px solid var(--gray-medium);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-marcar:hover {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+    color: white;
+    transform: scale(1.1);
+}
+
+.btn-remover:hover {
+    background-color: var(--danger-color);
+    border-color: var(--danger-color);
+    color: white;
+    transform: scale(1.1);
+}
+
+/* ============================================ */
+/* LISTA DE ENTREGAS                            */
+/* ============================================ */
+.lista-entregas {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.lista-entregas li {
+    padding: 16px;
+    background-color: var(--gray-light);
+    border-left: 4px solid var(--primary-color);
+    border-radius: var(--border-radius);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    transition: var(--transition);
+}
+
+.lista-entregas li:hover {
+    background-color: #eef2ff;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+    transform: translateX(4px);
+}
+
+/* Estado: Entregue */
+.lista-entregas li.entregue {
+    border-left-color: var(--success-color);
+    background-color: #f0fdf4;
+    opacity: 0.8;
+}
+
+.lista-entregas li.entregue .cliente {
+    text-decoration: line-through;
+    color: #999;
+}
+
+/* Estado: Pendente */
+.lista-entregas li.pendente {
+    border-left-color: #f59e0b;
+}
+
+/* Estado: Vazia */
+.lista-entregas li.vazia {
+    text-align: center;
+    color: #999;
+    padding: 30px;
+    border: 2px dashed var(--gray-medium);
+    border-left: 2px dashed var(--gray-medium);
+    cursor: default;
+}
+
+.lista-entregas li.vazia:hover {
+    background-color: var(--gray-light);
+    transform: none;
+}
+
+/* ============================================ */
+/* INFORMAÇÕES DA ENTREGA                       */
+/* ============================================ */
+.info-entrega {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    flex: 1;
+    font-size: 14px;
+}
+
+.info-entrega span {
+    display: block;
+    padding: 4px 0;
+}
+
+.info-entrega .cliente {
+    font-weight: 600;
+    color: var(--gray-dark);
+    grid-column: 1 / -1;
+}
+
+.info-entrega .endereco {
+    color: #666;
+    font-size: 13px;
+    grid-column: 1 / -1;
+}
+
+.info-entrega .valor {
+    font-weight: 600;
+    color: var(--success-color);
+}
+
+.info-entrega .pagamento {
+    color: #666;
+    font-size: 13px;
+}
+
+/* ============================================ */
+/* AÇÕES (BOTÕES)                               */
+/* ============================================ */
+.acoes {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* ============================================ */
+/* RESPONSIVIDADE                               */
+/* ============================================ */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+        max-width: 100%;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .btn-logout {
+        align-self: flex-end;
+    }
+
+    .info-entrega {
+        grid-template-columns: 1fr;
+    }
+
+    .lista-entregas li {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .acoes {
+        align-self: flex-end;
+        width: 100%;
+    }
+
+    .acoes button {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+@media (min-width: 600px) {
+    .info-entrega {
+        grid-template-columns: auto 1fr auto auto;
+        gap: 16px;
+    }
+
+    .info-entrega .cliente {
+        grid-column: 1;
+    }
+
+    .info-entrega .endereco {
+        grid-column: 2;
+    }
+
+    .info-entrega .valor {
+        grid-column: 3;
+    }
+
+    .info-entrega .pagamento {
+        grid-column: 4;
+    }
+}
+
+/* ============================================ */
+/* ACESSIBILIDADE                               */
+/* ============================================ */
+button:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

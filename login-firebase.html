@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Gerenciador de Entregas</title>
+    <link rel="stylesheet" href="style-auth.css">
+</head>
+<body>
+    <div class="container-auth">
+        <div class="card-auth">
+            <span class="icon">📦</span>
+            <h1>Gerenciador de Entregas</h1>
+
+            <!-- Formulário de Login -->
+            <form id="formLogin" class="form-ativo">
+                <h2>Entrar</h2>
+                
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input 
+                        type="email" 
+                        id="loginEmail" 
+                        placeholder="seu@email.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="loginSenha">Senha</label>
+                    <input 
+                        type="password" 
+                        id="loginSenha" 
+                        placeholder="Sua senha"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-submit">Entrar</button>
+
+                <p class="toggle-form">
+                    Não tem conta? <a href="#" onclick="toggleForms(event)">Criar conta</a>
+                </p>
+            </form>
+
+            <!-- Formulário de Cadastro -->
+            <form id="formCadastro" class="form-inativo">
+                <h2>Criar Conta</h2>
+                
+                <div class="form-group">
+                    <label for="cadastroNome">Nome Completo</label>
+                    <input 
+                        type="text" 
+                        id="cadastroNome" 
+                        placeholder="Seu nome"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="cadastroEmail">Email</label>
+                    <input 
+                        type="email" 
+                        id="cadastroEmail" 
+                        placeholder="seu@email.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="cadastroSenha">Senha</label>
+                    <input 
+                        type="password" 
+                        id="cadastroSenha" 
+                        placeholder="Mínimo 6 caracteres"
+                        required
+                        minlength="6"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="cadastroTipo">Tipo de Usuário</label>
+                    <select id="cadastroTipo">
+                        <option value="admin">Admin (Criar e remover entregas)</option>
+                        <option value="entregador">Entregador (Apenas marcar entregas)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">Criar Conta</button>
+
+                <p class="toggle-form">
+                    Já tem conta? <a href="#" onclick="toggleForms(event)">Fazer login</a>
+                </p>
+            </form>
+
+            <!-- Mensagem de Status -->
+            <div id="mensagem" class="mensagem"></div>
+        </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

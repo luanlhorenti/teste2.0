@@ -1,0 +1,431 @@
+/* ============================================ */
+/* ESTILO: DASHBOARD                            */
+/* ============================================ */
+
+/* ============================================ */
+/* NAVEGAÇÃO DE ABAS                            */
+/* ============================================ */
+
+.abas {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--gray-medium);
+    overflow-x: auto;
+}
+
+.aba-btn {
+    padding: 12px 20px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--gray-dark);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.aba-btn:hover {
+    color: var(--primary-color);
+}
+
+.aba-btn.aba-ativa {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+/* ============================================ */
+/* CONTEÚDO DAS ABAS                            */
+/* ============================================ */
+
+.aba-conteudo {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.aba-conteudo.aba-ativa {
+    display: block;
+}
+
+/* ============================================ */
+/* FILTROS DE ENTREGAS                          */
+/* ============================================ */
+
+.filtros {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.btn-filtro {
+    padding: 8px 16px;
+    background-color: var(--gray-light);
+    border: 2px solid var(--gray-medium);
+    border-radius: var(--border-radius);
+    color: var(--gray-dark);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-filtro:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-filtro.ativo {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+/* ============================================ */
+/* SEÇÃO DE CLIENTES                            */
+/* ============================================ */
+
+.formulario-cliente {
+    background-color: var(--gray-light);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.formulario-cliente h2 {
+    margin-bottom: 20px;
+}
+
+.secao-enderecos {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid var(--gray-medium);
+}
+
+.secao-enderecos h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: var(--gray-dark);
+}
+
+.endereco-grupo {
+    background: white;
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-bottom: 15px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.endereco-grupo button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+#listadoEnderecos {
+    margin-bottom: 15px;
+}
+
+/* ============================================ */
+/* LISTA DE CLIENTES                            */
+/* ============================================ */
+
+.lista-clientes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 15px;
+}
+
+.cliente-card {
+    background: white;
+    border: 2px solid var(--gray-medium);
+    border-radius: 12px;
+    padding: 20px;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.cliente-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.15);
+    transform: translateY(-2px);
+}
+
+.cliente-info h3 {
+    color: var(--gray-dark);
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.cliente-info p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.enderecos-lista {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--gray-medium);
+}
+
+.enderecos-lista strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--gray-dark);
+}
+
+.enderecos-lista ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.enderecos-lista li {
+    font-size: 13px;
+    color: #666;
+    padding: 4px 0;
+}
+
+.enderecos-lista li::before {
+    content: "📍 ";
+    margin-right: 5px;
+}
+
+.cliente-acoes {
+    display: flex;
+    gap: 10px;
+}
+
+.cliente-acoes button {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: var(--transition);
+}
+
+/* ============================================ */
+/* BOTÕES SECUNDÁRIOS E PERIGO                  */
+/* ============================================ */
+
+.btn-secundario {
+    background-color: var(--gray-light);
+    border: 2px solid var(--gray-medium);
+    color: var(--gray-dark);
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-secundario:hover {
+    background-color: #e8ecf1;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-perigo {
+    background-color: #fee;
+    border: 2px solid #f5a5a5;
+    color: var(--error-color);
+}
+
+.btn-perigo:hover {
+    background-color: #fdd;
+    border-color: var(--error-color);
+}
+
+.cliente-acoes .btn-secundario {
+    width: auto;
+    flex: 1;
+    margin: 0;
+}
+
+.cliente-acoes .btn-perigo {
+    width: auto;
+    margin: 0;
+}
+
+/* ============================================ */
+/* FORMA ROW (DOIS CAMPOS NA MESMA LINHA)      */
+/* ============================================ */
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-row .form-group {
+    margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .lista-clientes {
+        grid-template-columns: 1fr;
+    }
+
+    .abas {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* ============================================ */
+/* LINK EM PEQUENO DENTRO DE FORM GROUP         */
+/* ============================================ */
+
+.form-group small {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #666;
+}
+
+.form-group small a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.form-group small a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================ */
+/* ESTADO VAZIO (LISTA VAZIA)                   */
+/* ============================================ */
+
+.vazia {
+    text-align: center;
+    color: #999;
+    padding: 30px;
+    border: 2px dashed var(--gray-medium);
+    border-radius: var(--border-radius);
+    background-color: var(--gray-light);
+}
+
+/* ============================================ */
+/* ESTILOS DO MAPA                              */
+/* ============================================ */
+
+.mapa-container {
+    width: 100%;
+    height: 600px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    margin-top: 20px;
+}
+
+.controles-mapa {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.controles-mapa .btn-adicionar,
+.controles-mapa .btn-secundario {
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.controles-mapa .btn-adicionar {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.controles-mapa .btn-adicionar:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.controles-mapa .btn-secundario {
+    background-color: var(--gray-light);
+    border: 2px solid var(--gray-medium);
+    color: var(--gray-dark);
+}
+
+.controles-mapa .btn-secundario:hover {
+    background-color: #e8ecf1;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.info-rota {
+    background-color: #e6f4ff;
+    border-left: 4px solid var(--primary-color);
+    padding: 16px;
+    border-radius: var(--border-radius);
+    margin-bottom: 15px;
+    display: none;
+}
+
+.info-rota .info-rota {
+    display: flex;
+    gap: 20px;
+    font-weight: 600;
+    color: var(--gray-dark);
+}
+
+.info-rota span {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* ============================================ */
+/* RESPONSIVIDADE                               */
+/* ============================================ */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .header-info {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .formulario-cliente {
+        padding: 15px;
+    }
+
+    .mapa-container {
+        height: 400px;
+    }
+
+    .controles-mapa {
+        grid-template-columns: 1fr;
+    }
+
+    .aba-btn {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+}

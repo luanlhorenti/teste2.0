@@ -1,0 +1,268 @@
+/* ============================================ */
+/* ESTILO: AUTENTICAÇÃO (LOGIN/CADASTRO)       */
+/* ============================================ */
+
+:root {
+    --primary-color: #667eea;
+    --primary-dark: #5a67d8;
+    --success-color: #48bb78;
+    --error-color: #f56565;
+    --gray-light: #f7fafc;
+    --gray-medium: #e2e8f0;
+    --gray-dark: #2d3748;
+    --border-radius: 8px;
+    --shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    background: linear-gradient(135deg, var(--primary-color), #764ba2);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container-auth {
+    width: 100%;
+    max-width: 450px;
+    animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-auth {
+    background: white;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    padding: 40px;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ============================================ */
+/* ÍCONE E TÍTULOS                              */
+/* ============================================ */
+
+.icon {
+    display: block;
+    font-size: 48px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.card-auth h1 {
+    text-align: center;
+    font-size: 28px;
+    color: var(--gray-dark);
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.card-auth h2 {
+    font-size: 20px;
+    color: var(--gray-dark);
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* ============================================ */
+/* FORMULÁRIOS                                  */
+/* ============================================ */
+
+.form-ativo {
+    display: block !important;
+    animation: fadeIn 0.3s ease;
+}
+
+.form-inativo {
+    display: none !important;
+}
+
+.form-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--gray-dark);
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px 14px;
+    border: 2px solid var(--gray-medium);
+    border-radius: var(--border-radius);
+    font-size: 14px;
+    font-family: inherit;
+    transition: var(--transition);
+    background-color: var(--gray-light);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-group input::placeholder {
+    color: #cbd5e0;
+}
+
+/* ============================================ */
+/* BOTÕES                                       */
+/* ============================================ */
+
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 10px;
+}
+
+.btn-submit:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+/* ============================================ */
+/* ALTERNÂNCIA DE FORMULÁRIOS                  */
+/* ============================================ */
+
+.toggle-form {
+    text-align: center;
+    margin-top: 20px;
+    color: var(--gray-dark);
+    font-size: 14px;
+}
+
+.toggle-form a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.toggle-form a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================ */
+/* MENSAGENS                                    */
+/* ============================================ */
+
+.mensagem {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-radius: var(--border-radius);
+    font-size: 14px;
+    font-weight: 500;
+    display: none;
+    animation: slideInUp 0.3s ease;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mensagem-erro {
+    background-color: #fee;
+    color: var(--error-color);
+    border: 1px solid var(--error-color);
+}
+
+.mensagem-sucesso {
+    background-color: #efe;
+    color: var(--success-color);
+    border: 1px solid var(--success-color);
+}
+
+.mensagem-carregando {
+    background-color: #eef2ff;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+/* ============================================ */
+/* RESPONSIVIDADE                               */
+/* ============================================ */
+
+@media (max-width: 600px) {
+    .card-auth {
+        padding: 30px 20px;
+    }
+
+    .card-auth h1 {
+        font-size: 24px;
+    }
+
+    .card-auth h2 {
+        font-size: 18px;
+    }
+}
+
+/* ============================================ */
+/* ACESSIBILIDADE                               */
+/* ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
